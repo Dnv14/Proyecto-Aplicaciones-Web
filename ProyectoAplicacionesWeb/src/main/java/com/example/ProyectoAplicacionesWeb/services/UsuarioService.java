@@ -1,9 +1,15 @@
 package com.example.ProyectoAplicacionesWeb.services;
 
+import com.example.ProyectoAplicacionesWeb.dto.ClienteDTO;
+import com.example.ProyectoAplicacionesWeb.dto.LoginDTO;
+import com.example.ProyectoAplicacionesWeb.dto.LoginResponseDTO;
+import com.example.ProyectoAplicacionesWeb.dto.RegistroDTO;
+import com.example.ProyectoAplicacionesWeb.model.Cliente;
 import com.example.ProyectoAplicacionesWeb.model.Usuario;
 import com.example.ProyectoAplicacionesWeb.repository.UsuarioRepository;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -59,5 +65,42 @@ public class UsuarioService {
     public boolean existeCorreo(String correo){
         return usuarioRepository.findByCorreo(correo).isPresent();
     }
-    
+
+    public ClienteDTO registrarCliente(RegistroDTO dto) {
+        if (!dto.getCorreo().equals(dto.getConfirmarCorreo())) {
+            throw new IllegalArgumentException("Los correos no coinciden");
+        }
+        if (!dto.getContrasenia().equals(dto.getConfirmarContrasenia())) {
+            throw new IllegalArgumentException("Las contraseñas no coinciden");
+        }
+        if (existeCorreo(dto.getCorreo())) {
+            throw new IllegalArgumentException("El correo ya está registrado");
+        }
+        Cliente cliente = new Cliente();
+        cliente.setNombre(dto.getNombre());
+        cliente.setCorreo(dto.getCorreo());
+        cliente.setContrasenia(dto.getContrasenia());
+        return convertirADTO(registrarUsuario(cliente));
+    }
+
+    private ClienteDTO convertirADTO(Usuario usuario) {
+        ClienteDTO dto = new ClienteDTO();
+        dto.setIdUsuario(usuario.getIdUsuario());
+        dto.setNombre(usuario.getNombre());
+        dto.setCorreo(usuario.getCorreo());
+        return dto;
+    }
+
+    public LoginResponseDTO iniciarSesion(LoginDTO dto) {
+        Usuario usuario = autenticarUsuario(dto.getCorreo(), dto.getContrasenia());
+        if(usuario == null || !(usuario instanceof Cliente)){
+            throw new BadCredentialsException("Correo o contraseña incorrectos");
+        }
+        LoginResponseDTO respuesta = new LoginResponseDTO();
+        respuesta.setIdUsuario(usuario.getIdUsuario());
+        respuesta.setNombre(usuario.getNombre());
+        respuesta.setCorreo(usuario.getCorreo());
+        return respuesta;
+    }
+
 }

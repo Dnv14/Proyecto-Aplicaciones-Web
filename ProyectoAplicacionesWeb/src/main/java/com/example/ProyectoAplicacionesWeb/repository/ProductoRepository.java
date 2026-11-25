@@ -28,4 +28,9 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     //obtenemos hasta cinco productos con stock bajo, empezando por los que tienen menos unidades
     List<Producto> findTop5ByActivoTrueAndStockLessThanEqualOrderByStockAscNombreAsc(Integer stock);
 
+    List<Producto> findByActivoTrue();
+
+    List<Producto> findByNombreContainingIgnoreCaseAndActivoTrue(String nombre);
+
+    List<Producto> findByCategoriaIdCategoriaAndActivoTrue(Long idCategoria);
 }

@@ -1,9 +1,14 @@
 package com.example.ProyectoAplicacionesWeb.services;
 
+import com.example.ProyectoAplicacionesWeb.dto.ProductoDTO;
+import com.example.ProyectoAplicacionesWeb.exceptions.ResourceNotFoundException;
+import com.example.ProyectoAplicacionesWeb.model.DetalleOrden;
 import com.example.ProyectoAplicacionesWeb.model.Producto;
 import com.example.ProyectoAplicacionesWeb.repository.CategoriaRepository;
+import com.example.ProyectoAplicacionesWeb.repository.DetalleOrdenRepository;
 import com.example.ProyectoAplicacionesWeb.repository.ProductoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -24,6 +29,9 @@ public class ProductoService {
 
     @Autowired
     private CategoriaRepository categoriaRepository;
+
+    @Autowired
+    private DetalleOrdenRepository detalleOrdenRepository;
 
     private static final String UPLOAD_DIR= "src/main/resources/static/uploads/productos/";
 
@@ -184,5 +192,39 @@ public class ProductoService {
     public List<Producto> buscarProductoPorId(Long idProducto) {
         return productoRepository.findById(idProducto).map(List::of).orElseGet(List::of);
     }
+
+    private ProductoDTO convertirADTO(Producto producto) {
+        ProductoDTO dto = new ProductoDTO();
+        dto.setIdProducto(producto.getIdProducto());
+        dto.setNombre(producto.getNombre());
+        dto.setDescripcion(producto.getDescripcion());
+        dto.setPrecio(producto.getPrecio());
+        dto.setImagen(producto.getImagen());
+        dto.setStock(producto.getStock());
+        dto.setCategoria(producto.getCategoria().getNombre());
+        return dto;
+    }
+
+    public List<ProductoDTO> obtenerProductosActivos(){
+        return productoRepository.findByActivoTrue().stream().map(producto ->convertirADTO(producto)).toList();
+    }
+
+    public ProductoDTO obtenerProductoActivoPorId(Long idProducto) {
+        Producto producto=productoRepository.findById(idProducto).filter(p->Boolean.TRUE.equals(p.getActivo())).orElseThrow(()->new ResourceNotFoundException("Producto no encontrado"));
+        return convertirADTO(producto);
+    }
+
+    public List<ProductoDTO> obtenerProductosActivosPorNombre(String nombre) {
+        return productoRepository.findByNombreContainingIgnoreCaseAndActivoTrue(nombre).stream().map(p->convertirADTO(p)).toList();
+    }
+
+    public List<ProductoDTO> obtenerProductosActivosPorCategoria(Long idCategoria) {
+        return productoRepository.findByCategoriaIdCategoriaAndActivoTrue(idCategoria).stream().map(p->convertirADTO(p)).toList();
+    }
+
+    public List<ProductoDTO> obtenerProductosMasVendidos(){
+        return detalleOrdenRepository.obtenerProductosActivosMasVendidos(PageRequest.of(0,3)).stream().map(p->obtenerProductoActivoPorId(p.idProducto())).toList();
+    }
+
 
 }

@@ -16,10 +16,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/clientes","/api/auth/login"))
                 //definimos quién puede acceder a cada ruta
                 .authorizeHttpRequests(auth -> auth
                         //permitimos abrir el login, el registro, los estilos y las imágenes sin iniciar sesión
                         .requestMatchers("/login", "/registro" , "/styles/**", "/imgs/**").permitAll()
+                        .requestMatchers("/api/clientes","/api/auth/login").permitAll()
                         //permitimos entrar a las rutas de administración solamente con el rol ADMIN
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         //permitimos entrar a las rutas del cliente solamente con el rol CLIENTE

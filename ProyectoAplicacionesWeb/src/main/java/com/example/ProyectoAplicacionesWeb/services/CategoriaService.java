@@ -1,5 +1,6 @@
 package com.example.ProyectoAplicacionesWeb.services;
 
+import com.example.ProyectoAplicacionesWeb.dto.CategoriaDTO;
 import com.example.ProyectoAplicacionesWeb.model.Categoria;
 import com.example.ProyectoAplicacionesWeb.repository.CategoriaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -95,4 +96,18 @@ public class CategoriaService {
 
         categoriaRepository.deleteById(id);
     }
+
+    private CategoriaDTO convertirADTO(Categoria categoria) {
+        CategoriaDTO dto = new CategoriaDTO();
+        dto.setIdCategoria(categoria.getIdCategoria());
+        dto.setNombre(categoria.getNombre());
+        dto.setDescripcion(categoria.getDescripcion());
+        return dto;
+    }
+
+    public List<CategoriaDTO> obtenerCategorias() {
+        return categoriaRepository.findAll().stream().map(c->convertirADTO(c)).toList();
+    }
+
 }
+

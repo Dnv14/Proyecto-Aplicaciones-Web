@@ -30,4 +30,21 @@ public interface DetalleOrdenRepository extends JpaRepository<DetalleOrden, Long
             @Param("fin") LocalDate fin,
             Pageable limite
     );
+
+    @Query("""
+        select new com.example.ProyectoAplicacionesWeb.dto.ProductoMasVendido(
+            p.idProducto, p.nombre, sum(d.cantidad))
+        from DetalleOrden d
+        join d.producto p
+        where p.activo = true
+        group by p.idProducto, p.nombre
+        order by sum(d.cantidad) desc, p.nombre asc
+        """)
+    List<ProductoMasVendido> obtenerProductosActivosMasVendidos(Pageable limite);
+
+
+
+
+
+
 }
