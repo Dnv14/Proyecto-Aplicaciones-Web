@@ -1,161 +1,63 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Sport Shop - Ajustar Inventario</title>
-        <link rel="stylesheet" href="../../static/styles/styles.css">
-    </head>
+    <head th:replace="~{framesAdmin/utileriasAdmin/head :: headAdmin('Sport Shop | Panel Admin')}"></head>
     <body>
+        <header th:replace="~{FramesAdmin/utileriasAdmin/header :: headerAdmin}"></header>
+        <main class="contenido-principal">
 
-    <header class="main-header">
-        <div class="header-top">
-            <a href="frmPrincipalAdministrador.html" class="logo">
-                <img src="../../imgs/logo.jpg" alt="Sport Shop Logo">
-            </a>
-
-            <div class="search">
-                <input type="text" placeholder="¿Qué producto estás buscando?">
-            </div>
-
-            <div class="links-usuario">
-                <div class="menu-dropdown">
-                    <a href="#" class="btn-dropdown">Panel Administrativo </a>
-                    <ul class="dropdown-content">
-                        <li><a href="frmCrearProducto.html">Crear Producto</a></li>
-                        <li><a href="frmEditarProducto.html">Editar Producto</a></li>
-                        <li><a href="frmActivarDesactivar.html">Activar / Desactivar Producto</a></li>
-                        <li><a href="frmInventario.html">Ver Inventario</a></li>
-                        <li><a href="frmAjustarInventario.html">Ajustar Inventario</a></li>
-                        <li><a href="frmListadoOrdenes.html">Ver Listado de Órdenes</a></li>
-                        <li><a href="#">Cambiar Estado de una Orden</a></li>
-                        <li><a href="#">Ver Dashboard de Resumen</a></li>
-                        <li><a href="frmGestionarCategorias.html">Gestionar Categorías</a></li>
-                    </ul>
+            <h1 class="section-title">Ajustar Inventario</h1>
+            <p th:if="${mensaje != null}" th:text="${mensaje}" style="color: #16a34a; font-weight: 600;"></p>
+            <p th:if="${error != null}" th:text="${error}" style="color: #dc2626; font-weight: 600;"></p>
+            <div class="inventory-card">
+                <form th:action="@{/admin/ajustarInventario}" method="get" class="form-group">
+                    <label for="idProducto">Código del producto</label>
+                    <div class="row">
+                        <input autocomplete="off" type="number" id="idProducto" name="idProducto" min="1" required class="input-rounded"
+                               placeholder="Ingrese el ID del producto">
+                        <button type="submit" class="btn-confirm-adjustments"> Buscar</button>
+                    </div>
+                </form>
+                <div th:if="${producto!=null}" class="form-group">
+                    <h2>Información del producto</h2>
+                    <p>
+                        <strong>Nombre: </strong>
+                        <span th:text="${producto.nombre}"></span>
+                    </p>
+                    <p>
+                        <strong>Stock actual:</strong>
+                        <span th:text="${producto.stock}"></span>
+                    </p>
                 </div>
-                <a href="#">Logout</a>
+                <form th:if="${producto != null}" th:action="@{/admin/ajustarInventario}" method="post">
+                    <input autocomplete="off" type="hidden" name="idProducto" th:value="${producto.idProducto}">
+                    <div class="form-group">
+                        <label for="tipoMovimiento">Tipo de movimiento</label>
+                        <select id="tipoMovimiento" name="tipoMovimiento" class="input-rounded" required>
+                            <option value="">Seleccione un movimiento</option>
+                            <option value="ENTRADA">Entrada</option>
+                            <option value="SALIDA">Salida</option>
+                            <option value="MERMA">Merma</option>
+                            <option value="CORRECCION">Corrección</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad</label>
+                        <input autocomplete="off" type="number" id="cantidad" name="cantidad" min="0" required class="input-rounded"
+                               placeholder="Ingrese la cantidad">
+                    </div>
+                    <div class="form-group">
+                        <label for="comentario">Motivo del ajuste</label>
+                        <textarea id="comentario" name="comentario" class="input-rounded" rows="3" required
+                                  placeholder="Escriba el motivo del ajuste"></textarea>
+                    </div>
+                    <button type="submit" class="btn-confirm-adjustments">Confirmar ajuste</button>
+                </form>
             </div>
-        </div>
 
-        <nav class="nav-categorias">
-            <ul>
-                <li><a href="#">Fútbol</a></li>
-                <li><a href="#">Gym</a></li>
-                <li><a href="#">Basquetbol</a></li>
-                <li><a href="#">Boxeo</a></li>
-                <li><a href="#">Ropa deportiva</a></li>
-                <li><a href="#">Calzado</a></li>
-                <li><a href="#">Accesorios</a></li>
-            </ul>
-        </nav>
-    </header>
+            <div th:replace="~{FrameError/modalError :: modalDeError}"></div>
+        </main>
 
-    <main class="contenido-principal">
-        <h1 class="section-title">Ajustar Inventario</h1>
-
-        <div class="inventory-card">
-            <div class="form-group row">
-                <input type="text" placeholder="Ingrese código de producto" class="input-rounded">
-            </div>
-
-            <div class="table-scroll-container">
-                <table class="adjust-table">
-                    <thead>
-                    <tr>
-                        <th>
-                            <div class="th-content">
-                                <span>Código de Producto</span>
-                                <button type="button" class="order-btn" title="Ordenar">
-                                    <span class="indicator">▲</span>
-                                    <span class="indicator">▼</span>
-                                </button>
-                            </div>
-                        </th>
-                        <th>
-                            <div class="th-content">
-                                <span>Inventario</span>
-                                <button type="button" class="order-btn" title="Ordenar">
-                                    <span class="indicator">▲</span>
-                                    <span class="indicator">▼</span>
-                                </button>
-                            </div>
-                        </th>
-                        <th></th>
-                        <th></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>858585</td>
-                        <td>30</td>
-                        <td class="action-col">
-                            <label>Ajustar Inventario</label>
-                            <input type="number" class="input-capsule">
-                        </td>
-                        <td class="action-col">
-                            <label>Motivo</label>
-                            <input type="text" class="input-capsule input-reason">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>86786</td>
-                        <td>20</td>
-                        <td class="action-col">
-                            <label>Ajustar Inventario</label>
-                            <input type="number" class="input-capsule">
-                        </td>
-                        <td class="action-col">
-                            <label>Motivo</label>
-                            <input type="text" class="input-capsule input-reason">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>86787</td>
-                        <td>15</td>
-                        <td class="action-col">
-                            <label>Ajustar Inventario</label>
-                            <input type="number" class="input-capsule">
-                        </td>
-                        <td class="action-col">
-                            <label>Motivo</label>
-                            <input type="text" class="input-capsule input-reason">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>86788</td>
-                        <td>50</td>
-                        <td class="action-col">
-                            <label>Ajustar Inventario</label>
-                            <input type="number" class="input-capsule">
-                        </td>
-                        <td class="action-col">
-                            <label>Motivo</label>
-                            <input type="text" class="input-capsule input-reason">
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="external-btn-wrapper">
-            <button type="submit" class="btn-confirm-adjustments">Confirmar Ajustes</button>
-        </div>
-    </main>
-
-    <footer class="main-footer">
-        <div class="footer-benefit">
-            <span>Envíos gratis</span>
-            <small>En compras mayores $500</small>
-        </div>
-        <div class="footer-benefit">
-            <span>Compras seguras</span>
-            <small>En compras mayores $500</small>
-        </div>
-        <div class="footer-benefit">
-            <span>Compras seguras</span>
-            <small>En compras mayores $500</small>
-        </div>
-    </footer>
+        <footer th:replace="~{FramesAdmin/utileriasAdmin/footer :: footerAdmin}"></footer>
 
     </body>
 </html>

@@ -1,137 +1,70 @@
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sport Shop - Gestionar Categorias</title>
-    <link rel="stylesheet" href="../../static/styles/styles.css">
-</head>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{FramesAdmin/utileriasAdmin/head :: headAdmin('Sport Shop | Gestionar Categorías')}"></head>
 
-<body>
-<header class="main-header">
-    <div class="header-top">
-        <a href="frmPrincipalAdministrador.html" class="logo">
-            <img src="../../imgs/logo.jpg" alt="Sport Shop Logo">
-        </a>
+    <body>
+        <header th:replace="~{FramesAdmin/utileriasAdmin/header :: headerAdmin}"></header>
 
-        <div class="search">
-            <input type="text" placeholder="¿Qué producto estás buscando?">
-        </div>
+        <main class="main-content categorias-container">
+            <h1 class="section-title">Gestionar Categorías</h1>
 
-        <div class="links-usuario">
-            <div class="menu-dropdown">
-                <a href="#" class="btn-dropdown">Panel Administrativo </a>
-                <ul class="dropdown-content">
-                    <li><a href="frmCrearProducto.html">Crear Producto</a></li>
-                    <li><a href="frmEditarProducto.html">Editar Producto</a></li>
-                    <li><a href="frmActivarDesactivar.html">Activar / Desactivar Producto</a></li>
-                    <li><a href="frmInventario.html">Ver Inventario</a></li>
-                    <li><a href="frmAjustarInventario.html">Ajustar Inventario</a></li>
-                    <li><a href="frmListadoOrdenes.html">Ver Listado de Órdenes</a></li>
-                    <li><a href="#">Cambiar Estado de una Orden</a></li>
-                    <li><a href="#">Ver Dashboard de Resumen</a></li>
-                    <li><a href="frmGestionarCategorias.html">Gestionar Categorías</a></li>
-                </ul>
+            <div class="inventory-card">
+                <div class="products-toolbar cat-toolbar">
+                    <form th:action="@{/admin/categorias}" method="get" class="search-form" style="margin: 0;">
+                        <input autocomplete="off" type="text"
+                               name="buscar"
+                               th:value="${param.buscar}"
+                               class="input-rounded product-search"
+                               placeholder="Buscar categoría...">
+                    </form>
+                    <a th:href="@{/admin/crearCategoria}" class="btn-confirm-adjustments">Nueva Categoría +</a>
+                </div>
+
+                <div class="table-scroll-container">
+                    <table class="inventory-table cat-table">
+                        <thead>
+                            <tr>
+                                <th class="col-cat-id">ID Categoría</th>
+                                <th class="col-cat-nombre">Categoría</th>
+                                <th class="col-cat-cant">Productos</th>
+                                <th class="col-cat-acciones">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoCategorias">
+
+                        <tr th:each="categoria : ${categorias}" class="fila-categoria">
+                            <td class="col-cat-id" th:text="${categoria.idCategoria}"></td>
+                            <td class="col-cat-nombre" th:text="${categoria.nombre}"></td>
+                            <td class="col-cat-cant"
+                                th:text="${categoria.productos != null ? #lists.size(categoria.productos) : 0}"></td>
+
+                            <td class="col-cat-acciones action-col cat-action-col">
+                                <a th:href="@{/admin/editarCategoria/{id}(id=${categoria.idCategoria})}"
+                                   class="btn-edit-product">Editar</a>
+
+                                <form th:action="@{/admin/eliminarCategoria/{id}(id=${categoria.idCategoria})}"
+                                      method="post"
+                                      class="cat-form-eliminar"
+                                      onsubmit="return confirm('¿Deseas eliminar esta categoría?');">
+                                    <button type="submit" class="btn-deactivate-product">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(categorias)}">
+                            <td colspan="4" class="cat-tabla-vacia"
+                                style="text-align: center; padding: 25px; color: #666;">
+                                No hay categorías registradas o no se encontraron resultados.
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <a href="#">Logout</a>
-        </div>
-    </div>
+            <div th:replace="~{FrameError/modalError :: modalDeError}"></div>
+        </main>
 
-    <nav class="nav-categorias">
-        <ul>
-            <li><a href="#">Fútbol</a></li>
-            <li><a href="#">Gym</a></li>
-            <li><a href="#">Basquetbol</a></li>
-            <li><a href="#">Boxeo</a></li>
-            <li><a href="#">Ropa deportiva</a></li>
-            <li><a href="#">Calzado</a></li>
-            <li><a href="#">Accesorios</a></li>
-        </ul>
-    </nav>
-</header>
-<main class="contenido-principal">
-    <h1 class="titulo-seccion">Gestionar Categorías</h1>
-    <section class="contenedor-categorias">
-        <div class="encabezado-categorias">
-            <div class="buscador-categoria">
-                <input
-                        type="text"
-                        id="buscarCategoria"
-                        placeholder="🔍  Buscar categoría">
-            </div>
-            <button type="button" class="boton-nueva-categoria">
-                Nueva Categoría +
-            </button>
-        </div>
-        <div class="tabla-categorias-contenedor">
-            <table class="tabla-categorias">
-                <thead>
-                <tr>
-                    <th>ID Categoría</th>
-                    <th>Categoría</th>
-                    <th>Productos</th>
-                    <th>Acciones</th>
-                </tr>
-                </thead>
-                <tbody>
-                <!-- Datos prellenados con fines demostrativos -->
-                <tr>
-                    <td>858855</td>
-                    <td>Gym</td>
-                    <td>15</td>
-                    <td>
-                        <div class="acciones-categoria">
-                            <button
-                                    type="button"
-                                    class="boton-editar"
-                                    title="Editar categoría">
-                                ✏️
-                            </button>
-                            <button
-                                    type="button"
-                                    class="boton-eliminar"
-                                    title="Eliminar categoría">
-                                🗑️
-                            </button>
-                            <button
-                                    type="button"
-                                    class="boton-productos"
-                                    title="Ver productos">
-                                📦
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>867786</td>
-                    <td>Fútbol</td>
-                    <td>6</td>
-                    <td>
-                        <div class="acciones-categoria">
-                            <button
-                                    type="button"
-                                    class="boton-editar"
-                                    title="Editar categoría">
-                                ✏️
-                            </button>
-                            <button
-                                    type="button"
-                                    class="boton-eliminar"
-                                    title="Eliminar categoría">
-                                🗑️
-                            </button>
-                            <button
-                                    type="button"
-                                    class="boton-productos"
-                                    title="Ver productos">
-                                📦
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-</main>
-</body>
+        <footer th:replace="~{FramesAdmin/utileriasAdmin/footer :: footerAdmin}"></footer>
+    </body>
 </html>
