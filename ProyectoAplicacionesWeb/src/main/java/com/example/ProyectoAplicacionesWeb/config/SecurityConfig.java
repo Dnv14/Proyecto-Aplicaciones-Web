@@ -1,27 +1,67 @@
 package com.example.ProyectoAplicacionesWeb.config;
 
+import com.example.ProyectoAplicacionesWeb.security.JwtFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
+    @Bean
+    @Order(1)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtFilter jwtFilter) throws Exception {
+        http
+                .securityMatcher("/api/**")
+                .csrf(csrf->csrf.disable())
+                .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth->auth
+                        .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/clientes", "/api/auth/login").permitAll()
+                        .requestMatchers("/api/carrito/**", "/api/ordenes/**").hasRole("CLIENTE")
+                        .anyRequest().denyAll()
+                ).addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((request, response, exception) -> {
+                            response.setStatus(401);
+                            response.setContentType("application/json");
+                            response.getWriter().write("{\"message\":\"Se requiere autenticacion\"}");
+                        })
+                        .accessDeniedHandler((request, response, exception) -> {
+                            response.setStatus(403);
+                            response.setContentType("application/json");
+                            response.getWriter().write("{\"message\":\"Acceso denegado\"}");
+                        })
+                );
+        return http.build();
+    }
+
+    @Bean
+    public FilterRegistrationBean<JwtFilter> jwtFilterRegistration(JwtFilter jwtFilter) {
+        FilterRegistrationBean<JwtFilter> registration = new FilterRegistrationBean<>(jwtFilter);
+        registration.setEnabled(false);
+        return registration;
+    }
+
     //registramos la configuración de seguridad para que Spring la utilice
     @Bean
+    @Order(2)
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/clientes","/api/auth/login"))
                 //definimos quién puede acceder a cada ruta
                 .authorizeHttpRequests(auth -> auth
                         //permitimos abrir el login, el registro, los estilos y las imágenes sin iniciar sesión
                         .requestMatchers("/login", "/registro" , "/styles/**", "/imgs/**").permitAll()
-                        .requestMatchers("/api/clientes","/api/auth/login").permitAll()
                         //permitimos entrar a las rutas de administración solamente con el rol ADMIN
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         //permitimos entrar a las rutas del cliente solamente con el rol CLIENTE

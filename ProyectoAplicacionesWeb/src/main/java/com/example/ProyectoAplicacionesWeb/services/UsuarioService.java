@@ -26,6 +26,9 @@ public class UsuarioService {
     @Autowired
     private HttpSession session;
 
+    @Autowired
+    private JwtService jwtService;
+
     //registramos al usuario guardando la contraseña como un hash de BCrypt
     public Usuario registrarUsuario(Usuario usuario) {
         usuario.setContrasenia(passwordEncoder.encode(usuario.getContrasenia()));
@@ -100,6 +103,7 @@ public class UsuarioService {
         respuesta.setIdUsuario(usuario.getIdUsuario());
         respuesta.setNombre(usuario.getNombre());
         respuesta.setCorreo(usuario.getCorreo());
+        respuesta.setToken(jwtService.generateToken(usuario.getCorreo()));
         return respuesta;
     }
 

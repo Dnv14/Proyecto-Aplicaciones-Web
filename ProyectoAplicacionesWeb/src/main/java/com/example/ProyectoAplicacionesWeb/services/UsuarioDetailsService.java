@@ -17,7 +17,7 @@ public class UsuarioDetailsService implements UserDetailsService {
     private UsuarioRepository usuarioRepository;
 
     @Override
-    //Spring Security llama a este método usando el correo recibido en el login
+    //Spring Security llama a este metodo usando el correo recibido en el login
     public UserDetails loadUserByUsername(String correo){
         //buscamos por correo y avisamos a Spring Security si el usuario no existe
         Usuario usuario = usuarioRepository.findByCorreo(correo).orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
