@@ -59,4 +59,10 @@ public class GlobalExceptionHandler {
         ErrorDTO errorDTO = new ErrorDTO(ex.getMessage(),List.of(),LocalDateTime.now());
         return new ResponseEntity<>(errorDTO, HttpStatus.UNAUTHORIZED);
     }
+
+    @ExceptionHandler(StockInsuficienteException.class)
+    public ResponseEntity<ErrorDTO> manejarStockInsuficiente(StockInsuficienteException ex) {
+        ErrorDTO errorDTO = new ErrorDTO(ex.getMessage(), List.of(), LocalDateTime.now());
+        return new ResponseEntity<>(errorDTO, HttpStatus.CONFLICT);
+    }
 }

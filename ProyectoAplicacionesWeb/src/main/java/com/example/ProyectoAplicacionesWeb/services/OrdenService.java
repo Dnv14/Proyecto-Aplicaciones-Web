@@ -1,26 +1,57 @@
 package com.example.ProyectoAplicacionesWeb.services;
 
+import com.example.ProyectoAplicacionesWeb.dto.CrearOrdenDTO;
+import com.example.ProyectoAplicacionesWeb.dto.DetalleOrdenDTO;
+import com.example.ProyectoAplicacionesWeb.dto.DireccionCheckoutDTO;
+import com.example.ProyectoAplicacionesWeb.dto.OrdenDTO;
+import com.example.ProyectoAplicacionesWeb.exceptions.ResourceNotFoundException;
+import com.example.ProyectoAplicacionesWeb.exceptions.StockInsuficienteException;
+import com.example.ProyectoAplicacionesWeb.model.Carrito;
+import com.example.ProyectoAplicacionesWeb.model.Cliente;
+import com.example.ProyectoAplicacionesWeb.model.DetalleCarrito;
+import com.example.ProyectoAplicacionesWeb.model.DetalleOrden;
+import com.example.ProyectoAplicacionesWeb.model.Direccion;
 import com.example.ProyectoAplicacionesWeb.model.Orden;
+import com.example.ProyectoAplicacionesWeb.model.Producto;
+import com.example.ProyectoAplicacionesWeb.model.enums.EstadoOrden;
+import com.example.ProyectoAplicacionesWeb.repository.DetalleCarritoRepository;
+import com.example.ProyectoAplicacionesWeb.repository.DireccionRepository;
 import com.example.ProyectoAplicacionesWeb.repository.OrdenRepository;
+import com.example.ProyectoAplicacionesWeb.repository.ProductoRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class OrdenService {
 
     @Autowired
     private OrdenRepository ordenRepository;
+    @Autowired
+    private CarritoService carritoService;
+    @Autowired
+    private DetalleCarritoRepository detalleCarritoRepository;
+    @Autowired
+    private ProductoRepository productoRepository;
+    @Autowired
+    private DireccionRepository direccionRepository;
 
     //obtenemos las órdenes que se van a mostrar en el listado
+    @Transactional(readOnly = true)
     public List<Orden> obtenerTodasLasOrdenes() { return ordenRepository.findAll(); }
 
     //validamos los datos de la orden antes de guardarla
+    @Transactional 
     public Orden crearOrden(Orden orden) throws IOException {
         //revisamos que se haya recibido una orden
         if(orden == null){
@@ -57,7 +88,134 @@ public class OrdenService {
         return ordenRepository.save(orden);
     }
 
-    //buscamos la orden por ID, el resultado queda vacío si no existe
+    @Transactional(readOnly = true)
     public Optional<Orden> buscarOrdenPorId(Long id) { return ordenRepository.findById(id); }
+
+    @Transactional
+    public OrdenDTO confirmarCompra(String correo, CrearOrdenDTO dto) {
+
+        System.out.println("OrdenService utilizado: " + this);
+    System.out.println("CarritoService utilizado: " + carritoService);
+
+        Cliente cliente = carritoService.clienteAutenticado(correo);
+        Carrito carrito = carritoService.obtenerCarrito(correo);
+
+        List<DetalleCarrito> items = detalleCarritoRepository
+                .findByCarrito_IdCarrito(carrito.getIdCarrito());
+
+        if (items.isEmpty()) {
+            throw new IllegalArgumentException("No puedes generar una orden con el carrito vacío");
+        }
+
+        DireccionCheckoutDTO datosDireccion = dto.getDireccion();
+        Direccion direccion = new Direccion();
+        direccion.setCalle(datosDireccion.getCalle());
+        direccion.setNumero(datosDireccion.getNumero());
+        direccion.setColonia(datosDireccion.getColonia());
+        direccion.setCiudad(datosDireccion.getCiudad());
+        direccion.setEstado(datosDireccion.getEstado());
+        direccion.setCodigoPostal(datosDireccion.getCodigoPostal());
+        direccion.setReferencias(datosDireccion.getReferencias());
+        direccion.setCliente(cliente);
+        direccionRepository.save(direccion);
+
+        Orden orden = new Orden();
+        orden.setCliente(cliente);
+        orden.setDireccion(direccion);
+        orden.setEstado(EstadoOrden.PENDIENTE);
+        orden.setFecha(LocalDate.now());
+
+        String folio = "O-" + UUID.randomUUID()
+                .toString()
+                .replace("-", "")
+                .substring(0, 10)
+                .toUpperCase();
+
+        orden.setFolioOrden(folio);
+
+        List<DetalleOrden> detalles = new ArrayList<>();
+        BigDecimal total = BigDecimal.ZERO;
+
+        items.sort(Comparator.comparing(
+                item -> item.getProducto().getIdProducto()
+        ));
+
+        for (DetalleCarrito item : items) {
+            Long idProducto = item.getProducto().getIdProducto();
+            Producto producto = productoRepository.findByIdProducto(idProducto);
+
+            if (producto == null) {
+                throw new ResourceNotFoundException(
+                        "Producto no encontrado: " + idProducto
+                );
+            };
+
+            int cantidad = item.getCantidad();
+
+            if (!Boolean.TRUE.equals(producto.getActivo())) {
+                throw new IllegalArgumentException(
+                        "El producto no está disponible: "
+                                + producto.getNombre()
+                );
+            }
+
+            if (cantidad < 1) {
+                throw new IllegalArgumentException(
+                        "Cantidad inválida en el carrito"
+                );
+            }
+
+            if (producto.getStock() < cantidad) {
+                throw new StockInsuficienteException(
+                        "Stock insuficiente para: "
+                                + producto.getNombre()
+                );
+            }
+
+            BigDecimal precio = producto.getPrecio();
+            BigDecimal subtotal = precio.multiply(
+                    BigDecimal.valueOf(cantidad)
+            );
+
+            DetalleOrden detalle = new DetalleOrden();
+            detalle.setOrden(orden);
+            detalle.setProducto(producto);
+            detalle.setCantidad(cantidad);
+            detalle.setPrecioUnitario(precio);
+            detalle.setSubtotal(subtotal);
+            detalles.add(detalle);
+            total = total.add(subtotal);
+
+            producto.setStock(
+                    producto.getStock() - cantidad
+            );
+
+            productoRepository.save(producto);
+        }
+
+        orden.setDetalles(detalles);
+        orden.setTotal(total);
+        Orden ordenGuardada = ordenRepository.saveAndFlush(orden);
+        detalleCarritoRepository.deleteByCarrito_IdCarrito(carrito.getIdCarrito());
+
+        List<DetalleOrdenDTO> productos = detalles.stream()
+                .map(detalle -> new DetalleOrdenDTO(
+                        detalle.getProducto().getIdProducto(),
+                        detalle.getProducto().getNombre(),
+                        detalle.getCantidad(),
+                        detalle.getPrecioUnitario(),
+                        detalle.getSubtotal()
+                ))
+                .toList();
+
+        return new OrdenDTO(
+                ordenGuardada.getIdOrden(),
+                ordenGuardada.getFolioOrden(),
+                ordenGuardada.getEstado(),
+                ordenGuardada.getFecha(),
+                ordenGuardada.getTotal(),
+                productos
+        );
+    }
 
 }

@@ -3,7 +3,9 @@ package com.example.ProyectoAplicacionesWeb.model;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.math.BigDecimal;
 
@@ -29,6 +31,8 @@ public class DetalleOrden {
 
     @ManyToOne
     @JoinColumn(name = "id_orden")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Orden orden;
 
     @ManyToOne

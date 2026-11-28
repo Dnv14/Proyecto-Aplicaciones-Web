@@ -4,6 +4,7 @@ import com.example.ProyectoAplicacionesWeb.model.enums.EstadoOrden;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import java.math.BigDecimal;
@@ -44,5 +45,6 @@ public class Orden {
 
     @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL)
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<DetalleOrden> detalles;
 }
