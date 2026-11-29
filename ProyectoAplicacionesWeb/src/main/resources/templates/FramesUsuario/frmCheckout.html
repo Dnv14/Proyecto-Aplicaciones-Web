@@ -6,9 +6,10 @@
     <title>Sport Shop - Checkout</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../static/styles/styles.css" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/checkout.js}" defer></script>
 </head>
 
-<body>
+<body th:attr="data-token=${token}">
 
     <header class="main-header">
         <div class="header-top">
@@ -33,7 +34,8 @@
     </header>
 
     <main class="checkout-container">
-        <section class="checkout-formulario">
+        <section class="checkout-formulario" id="seccionFormulario">
+            <p id="mensajeError" role="alert" hidden></p>
             <h2>Completar checkout</h2>
             <p>Ingresa tu información</p>
             <form class="form-checkout" id="form-checkout">
@@ -57,8 +59,13 @@
                 <h3>Dirección de envío:</h3>
 
                 <div class="form-group">
-                    <label for="calle-numero">Calle y numero:</label>
-                    <input autocomplete="off" type="text" id="calle-numero" placeholder="calle y numero" required>
+                    <label for="calle">Calle:</label>
+                    <input autocomplete="off" type="text" id="calle" placeholder="Calle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="numero">Número:</label>
+                    <input autocomplete="off" type="text" id="numero" placeholder="Número" required>
                 </div>
 
                 <div class="form-group">
@@ -91,31 +98,26 @@
 
         </section>
 
-        <aside class="checkout-resumen">
+        <aside class="checkout-resumen" id="seccionResumen">
 
             <h2>Resumen del pedido</h2>
 
             <div class="checkout-total">
                 <span>Total</span>
-                <strong>$1,699 MXN</strong>
+                <strong id="totalCheckout">$0.00 MXN</strong>
             </div>
 
-            <div class="checkout-productos">
-                <div class="checkout-producto">
-                    <span>Balon de futbol Pro match</span>
-                    <span>Cantidad: 1</span>
-                    <span>$699 MXN</span>
-                </div>
-
-                <div class="checkout-producto">
-                    <span> Guantes de Boxeo</span>
-                    <span>Cantidad: 1</span>
-                    <span>$1,000 MXN</span>
-                </div>
-            </div>
-            <button type="submit" form="form-checkout" class="btn-pagar">Pagar</button>
+            <p id="checkoutVacio" hidden>Tu carrito está vacío.</p>
+            <div class="checkout-productos" id="resumenProductos"></div>
+            <button type="submit" form="form-checkout" class="btn-pagar" id="btnPagar" disabled>Pagar</button>
         </aside>
 
+        <section class="checkout-confirmacion" id="seccionConfirmacion" role="status" hidden>
+            <h2>Pedido confirmado</h2>
+            <p>Folio: <strong id="confirmacionFolio"></strong></p>
+            <p>Total: <strong id="confirmacionTotal"></strong></p>
+            <a th:href="@{/cliente}">Seguir comprando</a>
+        </section>
     </main>
 
     <footer class="main-footer">

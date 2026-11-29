@@ -1,4 +1,5 @@
-const API_CARRITO = "/api/carrito";
+(() => {
+const API_CARRITO = document.body.dataset.urlCarrito || "/api/carrito";
 
 let carritoActual = null;
 let procesando = false;
@@ -6,6 +7,9 @@ let procesando = false;
 // Se ejecuta al cargar la página.
 document.addEventListener("DOMContentLoaded", function () {
     const btnPago = document.getElementById("btnPago");
+    if (!btnPago) {
+        return;
+    }
     // Evita ir al checkout si el carrito está vacío.
     btnPago.addEventListener("click", function (evento) {
         if (!carritoActual || !carritoActual.productos || carritoActual.productos.length === 0) {
@@ -36,7 +40,7 @@ function obtenerEncabezados(conCuerpo) {
 async function solicitarCarrito(url, opciones) {
     const respuesta = await fetch(url, opciones);
     if (respuesta.status === 401 || respuesta.status === 403) {
-        window.location.href = "/login";
+        window.location.href = document.body.dataset.urlLogin || "/login";
         throw new Error("Tu sesión expiró. Inicia sesión de nuevo.");
     }
     if (!respuesta.ok) {
@@ -44,6 +48,37 @@ async function solicitarCarrito(url, opciones) {
     }
     return await respuesta.json();
 }
+
+// Comparte la operación de agregar con el catálogo y el detalle del producto.
+window.agregarProductoAlCarrito = async function (idProducto, cantidad, boton) {
+    if (boton && boton.disabled) {
+        return;
+    }
+    if (!obtenerToken()) {
+        window.location.href = document.body.dataset.urlLogin || "/login";
+        return;
+    }
+    const textoOriginal = boton ? boton.textContent : "";
+    if (boton) {
+        boton.disabled = true;
+        boton.textContent = "Agregando...";
+    }
+    try {
+        await solicitarCarrito(API_CARRITO + "/items", {
+            method: "POST",
+            headers: obtenerEncabezados(true),
+            body: JSON.stringify({ idProducto: idProducto, cantidad: cantidad })
+        });
+        alert("Producto agregado al carrito.");
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        if (boton) {
+            boton.disabled = false;
+            boton.textContent = textoOriginal;
+        }
+    }
+};
 
 // Obtiene el mensaje de error que envía el backend.
 async function obtenerMensajeError(respuesta) {
@@ -64,7 +99,7 @@ async function obtenerMensajeError(respuesta) {
 // Consulta el carrito del cliente mediante la API REST.
 async function cargarCarrito() {
     if (!obtenerToken()) {
-        window.location.href = "/login";
+        window.location.href = document.body.dataset.urlLogin || "/login";
         return;
     }
 
@@ -284,3 +319,4 @@ function ocultarError() {
     mensajeError.textContent = "";
     mensajeError.hidden = true;
 }
+})();

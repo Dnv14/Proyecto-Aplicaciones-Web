@@ -7,10 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/styles/styles.css}">
     <link rel="icon" th:href="@{/imgs/logo.jpg}">
+    <script th:src="@{/js/carrito.js}" defer></script>
     <script th:src="@{/js/producto.js}" defer></script>
 </head>
 
-<body th:attr="data-id-producto=${idProducto}">
+<body th:attr="data-id-producto=${idProducto},data-token=${token},data-url-carrito=@{/api/carrito},data-url-login=@{/login}">
     <header class="main-header">
         <div class="header-top header-detalle">
             <a th:href="@{/cliente}" class="back-button">

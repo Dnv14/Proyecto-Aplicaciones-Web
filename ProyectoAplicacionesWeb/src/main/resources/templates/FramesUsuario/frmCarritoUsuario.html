@@ -6,9 +6,10 @@
     <title>Sport Shop - Carrito</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../static/styles/styles.css" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/carrito.js}" defer></script>
 </head>
 
-<body>
+<body th:attr="data-token=${token},data-url-carrito=@{/api/carrito},data-url-login=@{/login}">
     <header class="main-header">
         <div class="header-top">
             <a th:href="@{/cliente}" class="back-button">
@@ -35,76 +36,9 @@
     <main class="carrito-container">
         <section class="carrito-productos">
             <h1>Mis productos</h1>
-            <div class="lista-productos">
-
-                <article class="producto-carrito">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balon de futbol" class="producto-imagen">
-                    <div class="producto-info">
-                        <h3>Balon de futbol pro Match</h3>
-                        <p class="producto-categoria">Futbol · Balones</p>
-                        <p class="producto-precio">$699 MXN</p>
-
-                        <div class="producto-cantidad">
-                            <button type="button">-</button>
-                            <span>1</span>
-                            <button type="button">+</button>
-                        </div>
-                    </div>
-                    <div class="producto-subtotal">
-                        <button type="button" class="btn-eliminar"><span class="signo-menos">−</span></button>
-                        <div class="subtotal-info">
-                            <span>Subtotal</span>
-                            <strong>$699 MXN</strong>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="producto-carrito">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balon de futbol" class="producto-imagen">
-                    <div class="producto-info">
-                        <h3>Guantes de Boxeo</h3>
-                        <p class="producto-categoria">Box · Guantes</p>
-                        <p class="producto-precio">$1000 MXN</p>
-
-                        <div class="producto-cantidad">
-                            <button type="button">-</button>
-                            <span>1</span>
-                            <button type="button">+</button>
-                        </div>
-                    </div>
-                    <div class="producto-subtotal">
-                        <button type="button" class="btn-eliminar"><span class="signo-menos">−</span></button>
-                        <div class="subtotal-info">
-                            <span>Subtotal</span>
-                            <strong>$1000 MXN</strong>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="producto-carrito">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balon de futbol" class="producto-imagen">
-                    <div class="producto-info">
-                        <h3>Balon de futbol pro Match</h3>
-                        <p class="producto-categoria">Futbol · Balones</p>
-                        <p class="producto-precio">$699 MXN</p>
-
-                        <div class="producto-cantidad">
-                            <button type="button">-</button>
-                            <span>1</span>
-                            <button type="button">+</button>
-                        </div>
-                    </div>
-                    <div class="producto-subtotal">
-                        <button type="button" class="btn-eliminar"><span class="signo-menos">−</span></button>
-                        <div class="subtotal-info">
-                            <span>Subtotal</span>
-                            <strong>$699 MXN</strong>
-                        </div>
-                    </div>
-
-                </article>
-
-            </div>
+            <p id="mensajeError" role="alert" hidden></p>
+            <p id="carritoVacio" hidden>Tu carrito está vacío.</p>
+            <div class="lista-productos" id="listaProductos"></div>
         </section>
 
         <aside class="resumen-pedido">
@@ -112,8 +46,8 @@
             <h2>Resumen del pedido:</h2>
 
             <div class="resumen-fila">
-                <span>Subtotal (2 productos)</span>
-                <span>$1,699 MXN</span>
+                <span id="resumenCantidad">Subtotal (0 productos)</span>
+                <span id="resumenSubtotal">$0.00 MXN</span>
             </div>
 
             <div class="resumen-fila">
@@ -125,10 +59,10 @@
 
             <div class="resumen-total">
                 <span>Total</span>
-                <strong> $1,699 MXN</strong>
+                <strong id="resumenTotal">$0.00 MXN</strong>
             </div>
 
-            <a th:href="@{/cliente/checkout}" class="btn-pago">Proceder al pago</a>
+            <a th:href="@{/cliente/checkout}" class="btn-pago deshabilitado" id="btnPago" aria-disabled="true">Proceder al pago</a>
             <p class="pago-seguro">Pago seguro y protegido</p>
         </aside>
 

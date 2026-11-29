@@ -182,22 +182,18 @@ function formatearPrecio(precio) {
     }).format(precio) + " MXN";
 }
 
-// Función pendiente de conectar con la API del carrito.
+// Agrega al carrito la cantidad seleccionada en el detalle.
 function agregarAlCarrito() {
     if (!productoActual || productoActual.stock <= 0) {
         return;
     }
     validarCantidad();
-    const cantidad = Number(
-        document.getElementById("cantidad").value
+    return window.agregarProductoAlCarrito(
+        productoActual.idProducto,
+        Number(document.getElementById("cantidad").value),
+        document.getElementById("btnAgregarCarrito")
     );
-    const datos = {
-        idProducto: productoActual.idProducto,
-        cantidad: cantidad
-    };
-    console.log("Datos para agregar al carrito:", datos);
-    alert("La funcionalidad del carrito sigue en desarrollo.");
-}   
+}
 
 // Muestra un mensaje de error.
 function mostrarError(mensaje) {

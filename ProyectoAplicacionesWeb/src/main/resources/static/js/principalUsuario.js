@@ -195,7 +195,7 @@ function crearTarjetaProducto(producto) {
     if (producto.stock > 0) {
         boton.textContent = "AGREGAR AL CARRITO";
         boton.addEventListener("click", function () {
-            agregarAlCarrito(producto.idProducto);
+            agregarAlCarrito(producto.idProducto, boton);
 
         });
     } else {
@@ -230,12 +230,9 @@ function formatearPrecio(precio) {
     }).format(precio) + " MXN";
 }
 
-// Función pendiente de conectar con el backend del carrito.
-function agregarAlCarrito(idProducto) {
-    console.log("Producto seleccionado:", idProducto);
-    mostrarMensaje(
-        "La funcionalidad del carrito sigue en desarrollo."
-    );
+// Agrega una unidad del producto seleccionado al carrito.
+function agregarAlCarrito(idProducto, boton) {
+    return window.agregarProductoAlCarrito(idProducto, 1, boton);
 }
 
 // Muestra un mensaje al usuario.

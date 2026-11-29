@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <title>Sport Shop - Inicio</title>
     <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/carrito.js}" defer></script>
     <script th:src="@{/js/principalUsuario.js}" defer></script>
 </head>
 
-<body>
+<body th:attr="data-token=${token},data-url-carrito=@{/api/carrito},data-url-login=@{/login}">
     <header class="main-header">
         <div class="header-top">
             <a th:href="@{/cliente}" class="logo">
