@@ -178,7 +178,7 @@ function crearTarjetaProducto(producto) {
         }
     });
     const enlaceImagen = document.createElement("a");
-    enlaceImagen.href = "/cliente/producto/" + producto.idProducto;
+    enlaceImagen.href = document.getElementById("contenedorProductos").dataset.urlProducto + "/" + producto.idProducto;
     enlaceImagen.appendChild(imagen);
     cardImage.appendChild(enlaceImagen);
     // Cuerpo de la tarjeta.
@@ -245,5 +245,5 @@ function mostrarMensaje(mensaje) {
 
 // Redirige a la pantalla de detalles del producto.
 function verProducto(idProducto) {
-    window.location.href = "/cliente/producto/" + idProducto;
+    window.location.href = document.getElementById("contenedorProductos").dataset.urlProducto + "/" + idProducto;
 }

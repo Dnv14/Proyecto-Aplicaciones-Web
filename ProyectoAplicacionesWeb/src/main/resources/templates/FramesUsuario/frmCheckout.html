@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -12,11 +12,11 @@
 
     <header class="main-header">
         <div class="header-top">
-            <a href="frmCarritoUsuario.html" class="back-button">
-                <img src="../../static/imgs/arrow_back_.png" alt="Volver">
+            <a th:href="@{/cliente/carrito}" class="back-button">
+                <img th:src="@{/imgs/arrow_back_.png}" alt="Volver">
             </a>
-            <a href="frmPrincipalUsuario.html" class="logo">
-                <img src="../../static/imgs/logo.jpg" alt="Logo Sport Shop">
+            <a th:href="@{/cliente}" class="logo">
+                <img th:src="@{/imgs/logo.jpg}" alt="Logo Sport Shop">
             </a>
 
             <div class="search">
@@ -25,8 +25,8 @@
 
             <div class="links-usuario">
                 <a href="#">Historial de pedidos</a>
-                <a href="#">Carrito</a>
-                <a href="../frmLogin.html">Login</a>
+                <a th:href="@{/cliente/carrito}">Carrito</a>
+                <a th:href="@{/login}">Login</a>
             </div>
         </div>
 

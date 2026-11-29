@@ -18,4 +18,14 @@ public class InicioController {
     public String inicioCliente() {
         return "FramesUsuario/frmPrincipalUsuario";
     }
+
+    @GetMapping("/cliente/carrito")
+    public String carritoCliente() {
+        return "FramesUsuario/frmCarritoUsuario";
+    }
+
+    @GetMapping("/cliente/checkout")
+    public String checkoutCliente() {
+        return "FramesUsuario/frmCheckout";
+    }
 }

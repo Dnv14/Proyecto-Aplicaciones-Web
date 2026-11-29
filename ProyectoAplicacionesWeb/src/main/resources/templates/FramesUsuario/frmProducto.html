@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="utf-8">
@@ -21,7 +21,7 @@
             </a>
             <div class="links-usuario">
                 <a href="#">Historial de pedidos</a>
-                <a href="#">Carrito</a>
+                <a th:href="@{/cliente/carrito}">Carrito</a>
                 <form th:action="@{/logout}" method="post">
                     <button type="submit">Cerrar sesión</button>
                 </form>
