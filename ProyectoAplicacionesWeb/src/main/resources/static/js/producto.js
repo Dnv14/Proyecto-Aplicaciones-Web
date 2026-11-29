@@ -197,7 +197,7 @@ function agregarAlCarrito() {
     };
     console.log("Datos para agregar al carrito:", datos);
     alert("La funcionalidad del carrito sigue en desarrollo.");
-}
+}   
 
 // Muestra un mensaje de error.
 function mostrarError(mensaje) {
