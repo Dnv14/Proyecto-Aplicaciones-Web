@@ -102,4 +102,10 @@ public class ProductoController {
         }
     }
 
+    @GetMapping("/cliente/producto/{id}")
+    public String detalleProducto(@PathVariable("id") Long id, Model model) {
+        model.addAttribute("idProducto", id);
+        return "FramesUsuario/frmProducto";
+    }
+
 }

@@ -5,81 +5,113 @@
     <meta charset="utf-8">
     <title>Sport Shop - producto</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../static/styles/styles.css">
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <link rel="icon" th:href="@{/imgs/logo.jpg}">
+    <script th:src="@{/js/producto.js}" defer></script>
 </head>
 
-<body>
+<body th:attr="data-id-producto=${idProducto}">
     <header class="main-header">
         <div class="header-top header-detalle">
-            <a href="frmPrincipalUsuario.html" class="back-button">
-                <img src="../../static/imgs/arrow_back_.png" alt="Volver">
+            <a th:href="@{/cliente}" class="back-button">
+                <img th:src="@{/imgs/arrow_back_.png}" alt="Volver">
             </a>
-            <a href="frmPrincipalUsuario.html" class="logo">
-                <img src="../../static/imgs/logo.jpg" alt="Logo Sport Shop">
+            <a th:href="@{/cliente}" class="logo">
+                <img th:src="@{/imgs/logo.jpg}" alt="Logo Sport Shop">
             </a>
-
             <div class="links-usuario">
                 <a href="#">Historial de pedidos</a>
                 <a href="#">Carrito</a>
-                <a href="../frmLogin.html">Login</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Cerrar sesión</button>
+                </form>
             </div>
         </div>
     </header>
     <main class="detalle-producto">
-
-        <div class="producto-contenido">
-
+        <div class="producto-contenido" id="contenidoProducto">
             <div class="producto-galeria">
-
                 <div class="imagen-principal">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
+                    <img id="imagenProducto"
+                         th:src="@{/imgs/logo.jpg}"
+                         alt="Imagen del producto">
                 </div>
-
                 <div class="imagen-miniaturas">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
+                    <img id="miniaturaProducto"
+                         th:src="@{/imgs/logo.jpg}"
+                         alt="Miniatura del producto">
                 </div>
-
             </div>
-
             <div class="producto-detalle">
-                <p class="producto-categoria">Futbol</p>
-                <h1>Balón de fútbol Pro Match</h1>
+                <p class="producto-categoria"
+                   id="categoriaProducto">
+                </p>
+                <h1 id="nombreProducto">
+                    Cargando producto...
+                </h1>
                 <div class="producto-descripcion">
                     <h2>Descripción</h2>
-                    <p>
-                        Balón de fútbol profesional con tecnología de alta
-                        retención de aire y paneles termosellados. Diseñado
-                        para ofrecer un desempeño óptimo, gran durabilidad
-                        y un toque suave en canchas de pasto natural o sintético.
-                        Cumple con los estándares oficiales de peso y circunferencia.
-                    </p>
+                    <p id="descripcionProducto"></p>
                 </div>
                 <hr>
-
                 <div class="producto-stock">
-                    <strong>Stock disponible: 15</strong>
-                    <span class="stock-disponible">En existencia</span>
+                    <strong id="stockProducto">
+                        Stock disponible: 0
+                    </strong>
+                    <span class="stock-disponible"
+                          id="estadoStock">
+                    </span>
                 </div>
-
                 <div class="producto-precio">
                     <span>Precio:</span>
-                    <strong>$699 MXN</strong>
+                    <strong id="precioProducto">
+                        $0.00 MXN
+                    </strong>
                 </div>
-
                 <div class="producto-compra">
                     <label for="cantidad">Cantidad:</label>
                     <div class="cantidad-selector">
-                        <button class="btn-disminuir">-</button>
-                        <input autocomplete="off" type="number" id="cantidad" value="1" min="1" max="15">
-                        <button class="btn-aumentar">+</button>
+                        <button class="btn-disminuir"
+                                id="btnDisminuir"
+                                type="button"
+                                onclick="disminuirCantidad()"
+                                disabled>
+                            -
+                        </button>
+                        <input autocomplete="off"
+                               type="number"
+                               id="cantidad"
+                               value="1"
+                               min="1"
+                               max="1"
+                               step="1"
+                               onchange="validarCantidad()"
+                               disabled>
+                        <button class="btn-aumentar"
+                                id="btnAumentar"
+                                type="button"
+                                onclick="aumentarCantidad()"
+                                disabled>
+                            +
+                        </button>
                     </div>
                 </div>
-                <button class="btn-agregar-carrito">Agregar al carrito</button>
-
+                <div class="producto-precio">
+                    <span>Subtotal:</span>
+                    <strong id="subtotalProducto">
+                        $0.00 MXN
+                    </strong>
+                </div>
+                <button class="btn-agregar-carrito"
+                        id="btnAgregarCarrito"
+                        type="button"
+                        onclick="agregarAlCarrito()"
+                        disabled>
+                    Agregar al carrito
+                </button>
             </div>
         </div>
+        <p id="mensajeError" role="alert" hidden></p>
     </main>
 
     <footer class="main-footer">

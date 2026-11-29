@@ -5,22 +5,23 @@
     <meta charset="UTF-8">
     <title>Sport Shop - Inicio</title>
     <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/principalUsuario.js}" defer></script>
 </head>
 
 <body>
     <header class="main-header">
         <div class="header-top">
-            <a href="frmPrincipalUsuario.html" class="logo">
+            <a th:href="@{/cliente}" class="logo">
                 <img th:src="@{/imgs/logo.jpg}" alt="Sport Shop Logo">
             </a>
 
             <div class="search">
-                <input autocomplete="off" type="text" placeholder="¿Qué producto estás buscando?">
+                <input autocomplete="off" type="text" id="buscador" placeholder="¿Qué producto estás buscando?">
             </div>
 
             <div class="links-usuario">
                 <a href="#">Historial Pedidos</a>
-                <a th:href="@{/registro}">Registroooooooooooo</a>
+                <a th:href="@{/registro}">Registro</a>
                 <form th:action="@{/logout}" method="post">
                     <button type="submit">Cerrar sesión</button>
                 </form>
@@ -28,61 +29,17 @@
         </div>
 
         <nav class="nav-categorias">
-            <ul>
-                <li><a href="#">Fútbol</a></li>
-                <li><a href="#">Gym</a></li>
-                <li><a href="#">Basquetbol</a></li>
-                <li><a href="#">Boxeo</a></li>
-                <li><a href="#">Ropa deportiva</a></li>
-                <li><a href="#">Calzado</a></li>
-                <li><a href="#">Accesorios</a></li>
+            <ul id="listaCategorias">
             </ul>
         </nav>
     </header>
 
     <main class="main-content">
         <div class="section-title">
-            <h2>Lo mas vendido</h2>
+            <h2 id="tituloProductos">Lo mas vendido</h2>
             <p>Lo mejor en precios y calidad</p>
         </div>
-
-        <section class="product-grid">
-
-            <article class="product-card">
-                <div class="card-image">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
-                </div>
-                <div class="card-body">
-                    <h3>Balón de fútbol Pro Match</h3>
-                    <p class="price">$699 MXN</p>
-                    <button class="btn-agregar"> AGREGAR AL CARRITO</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="card-image">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
-                </div>
-                <div class="card-body">
-                    <h3>Balón de fútbol Pro Match</h3>
-                    <p class="price">$699 MXN</p>
-                    <button class="btn-agregar"> AGREGAR AL CARRITO</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="card-image">
-                    <img src="../../static/imgs/balonFutbol.png" alt="Balón de fútbol Pro Match">
-                </div>
-                <div class="card-body">
-                    <h3>Balón de fútbol Pro Match</h3>
-                    <p class="price">$699 MXN</p>
-                    <button class="btn-agregar"> AGREGAR AL CARRITO</button>
-                </div>
-            </article>
-
-
-
+        <section class="product-grid" id="contenedorProductos" th:attr="data-url-producto=@{/cliente/producto}">
         </section>
     </main>
 
