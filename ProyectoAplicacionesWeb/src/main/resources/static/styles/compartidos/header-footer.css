@@ -40,6 +40,7 @@ entonces para que no se repita a cada rato en el css
 
 .links-usuario {
     display: flex;
+    align-items: center;
     gap: 20px;
 }
 

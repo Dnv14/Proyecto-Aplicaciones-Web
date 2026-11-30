@@ -81,6 +81,28 @@ button.btn-agregar:hover {
 
 /*#endregion*/
 
+.modal-producto-agregado {
+    margin: auto;
+    border: 0;
+}
+
+.modal-producto-agregado::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.icono-producto-agregado {
+    color: #15803d;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.modal-producto-agregado .btn-cerrar-modal {
+    border: 0;
+    font-family: inherit;
+}
+
 /* #region Responsivo (Mobile) */
 @media (max-width: 768px) {
     .header-top {

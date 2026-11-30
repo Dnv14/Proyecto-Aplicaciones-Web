@@ -25,7 +25,7 @@
                 <a th:href="@{/cliente/carrito}">Carrito</a>
                 <a th:href="@{/registro}">Registro</a>
                 <form th:action="@{/logout}" method="post">
-                    <button type="submit">Cerrar sesión</button>
+                    <button class="btn-logout-nav" type="submit">Cerrar sesión</button>
                 </form>
             </div>
         </div>
@@ -60,6 +60,7 @@
         </div>
     </footer>
 
+    <dialog th:replace="~{FramesUsuario/modalProductoAgregado :: confirmacion}"></dialog>
 </body>
 
 </html>

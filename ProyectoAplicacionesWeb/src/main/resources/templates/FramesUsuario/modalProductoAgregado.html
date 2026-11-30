@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <dialog th:fragment="confirmacion" id="modalProductoAgregado"
+            class="modal-content modal-producto-agregado" aria-labelledby="mensajeProductoAgregado">
+        <div class="icono-producto-agregado" aria-hidden="true">✓</div>
+        <p id="mensajeProductoAgregado">Producto agregado correctamente al carrito.</p>
+        <form method="dialog">
+            <button type="submit" class="btn-cerrar-modal" autofocus>Entendido</button>
+        </form>
+    </dialog>
+</body>
+</html>

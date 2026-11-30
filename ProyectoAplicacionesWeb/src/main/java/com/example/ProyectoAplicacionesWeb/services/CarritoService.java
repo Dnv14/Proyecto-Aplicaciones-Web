@@ -131,11 +131,11 @@ public class CarritoService {
     }
 
     @Transactional
-    public CarritoDTO actualizar(String correo, Long idDetalle, ActualizarCantidadDTO dto) {
+    public CarritoDTO actualizar(String correo, Long idProducto, ActualizarCantidadDTO dto) {
         Carrito carrito = obtenerCarrito(correo);
 
         DetalleCarrito detalle = detalleRepository
-                .findByCarrito_IdCarritoAndProducto_IdProducto(idDetalle, carrito.getIdCarrito())
+                .findByCarrito_IdCarritoAndProducto_IdProducto(carrito.getIdCarrito(), idProducto)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Producto no encontrado en el carrito")
                 );
@@ -156,10 +156,10 @@ public class CarritoService {
     }
 
     @Transactional
-    public CarritoDTO eliminar(String correo, Long idDetalle) {
+    public CarritoDTO eliminar(String correo, Long idProducto) {
         Carrito carrito = obtenerCarrito(correo);
         DetalleCarrito detalle = detalleRepository
-                .findByCarrito_IdCarritoAndProducto_IdProducto(idDetalle, carrito.getIdCarrito())
+                .findByCarrito_IdCarritoAndProducto_IdProducto(carrito.getIdCarrito(), idProducto)
                 .orElseThrow(() ->
                         new ResourceNotFoundException( "Producto no encontrado en el carrito")
                 );

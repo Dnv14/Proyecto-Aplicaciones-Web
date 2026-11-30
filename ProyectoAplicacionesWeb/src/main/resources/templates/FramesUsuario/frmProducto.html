@@ -24,7 +24,7 @@
                 <a href="#">Historial de pedidos</a>
                 <a th:href="@{/cliente/carrito}">Carrito</a>
                 <form th:action="@{/logout}" method="post">
-                    <button type="submit">Cerrar sesión</button>
+                    <button class="btn-logout-nav" type="submit">Cerrar sesión</button>
                 </form>
             </div>
         </div>
@@ -129,6 +129,7 @@
             <small>En compras mayores $500</small>
         </div>
     </footer>
+    <dialog th:replace="~{FramesUsuario/modalProductoAgregado :: confirmacion}"></dialog>
 </body>
 
 </html>
