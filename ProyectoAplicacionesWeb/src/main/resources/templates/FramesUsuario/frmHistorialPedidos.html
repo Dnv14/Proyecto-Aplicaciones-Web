@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sport Shop - Historial de pedidos</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          th:href="@{/styles/styles.css}">
+
+    <script th:src="@{/js/historialPedidos.js}" defer></script>
+</head>
+
+<body th:attr="data-token=${token},
+               data-url-ordenes=@{/api/ordenes},
+               data-url-login=@{/login}">
+
+<header class="main-header">
+    <div class="header-top">
+
+        <a th:href="@{/cliente}" class="back-button">
+            <img th:src="@{/imgs/arrow_back_.png}"
+                 alt="Volver">
+        </a>
+
+        <a th:href="@{/cliente}" class="logo">
+            <img th:src="@{/imgs/logo.jpg}"
+                 alt="Sport Shop Logo">
+        </a>
+
+        <div class="links-usuario">
+
+            <a th:href="@{/cliente}">Inicio</a>
+
+            <a th:href="@{/cliente/historial}">
+                Historial Pedidos
+            </a>
+
+            <a th:href="@{/cliente/carrito}">
+                Carrito
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="btn-logout-nav" type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+    </div>
+</header>
+
+<main class="historial-container">
+
+    <div class="section-title">
+        <h1>Historial de pedidos</h1>
+        <p>Consulta tus compras y el estado de tus pedidos.</p>
+    </div>
+
+    <p id="mensajeCarga" role="status">
+        Cargando pedidos...
+    </p>
+
+    <p id="mensajeError" role="alert" hidden></p>
+
+    <div id="historialVacio"
+         class="historial-vacio" hidden>
+
+        <h2>Aún no tienes pedidos</h2>
+
+        <p>Los productos que compres aparecerán aquí.</p>
+
+        <a th:href="@{/cliente}"
+           class="btn-seguir-comprando">
+            Explorar productos
+        </a>
+
+    </div>
+
+    <section id="listaPedidos"
+             class="lista-pedidos">
+    </section>
+
+</main>
+
+<footer class="main-footer">
+
+    <div class="footer-benefit">
+        <span>Envíos gratis</span>
+        <small>En compras mayores $500</small>
+    </div>
+
+    <div class="footer-benefit">
+        <span>Compras seguras</span>
+        <small>Compra con confianza</small>
+    </div>
+
+    <div class="footer-benefit">
+        <span>Sport Shop</span>
+        <small>Lo mejor en precios y calidad</small>
+    </div>
+
+</footer>
+
+</body>
+
+</html>

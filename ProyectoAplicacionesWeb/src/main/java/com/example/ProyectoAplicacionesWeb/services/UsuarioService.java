@@ -1,9 +1,7 @@
 package com.example.ProyectoAplicacionesWeb.services;
 
-import com.example.ProyectoAplicacionesWeb.dto.ClienteDTO;
-import com.example.ProyectoAplicacionesWeb.dto.LoginDTO;
-import com.example.ProyectoAplicacionesWeb.dto.LoginResponseDTO;
-import com.example.ProyectoAplicacionesWeb.dto.RegistroDTO;
+import com.example.ProyectoAplicacionesWeb.dto.*;
+import com.example.ProyectoAplicacionesWeb.exceptions.ResourceNotFoundException;
 import com.example.ProyectoAplicacionesWeb.model.Cliente;
 import com.example.ProyectoAplicacionesWeb.model.Usuario;
 import com.example.ProyectoAplicacionesWeb.repository.UsuarioRepository;
@@ -12,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -91,6 +90,9 @@ public class UsuarioService {
         dto.setIdUsuario(usuario.getIdUsuario());
         dto.setNombre(usuario.getNombre());
         dto.setCorreo(usuario.getCorreo());
+        if (usuario instanceof Cliente cliente) {
+            dto.setTelefono(cliente.getTelefono());
+        }
         return dto;
     }
 
@@ -107,4 +109,35 @@ public class UsuarioService {
         return respuesta;
     }
 
+    @Transactional(readOnly = true)
+    public ClienteDTO consultarPerfil(String correo) {
+        Cliente cliente = buscarCliente(correo);
+        return convertirADTO(cliente);
+    }
+
+    @Transactional
+    public ClienteDTO actualizarPerfil(String correo, ActualizarClienteDTO dto) {
+        Cliente cliente = buscarCliente(correo);
+        cliente.setNombre(dto.getNombre().trim());
+        if (dto.getTelefono() == null || dto.getTelefono().isBlank()) {
+            cliente.setTelefono(null);
+        } else {
+            cliente.setTelefono(dto.getTelefono().trim());
+        }
+        usuarioRepository.save(cliente);
+        return convertirADTO(cliente);
+    }
+
+    private Cliente buscarCliente(String correo) {
+        Usuario usuario = usuarioRepository.findByCorreo(correo)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Cliente no encontrado"
+                        )
+                );
+        if (!(usuario instanceof Cliente cliente)) {
+            throw new IllegalArgumentException("El usuario no es un cliente");
+        }
+        return cliente;
+    }
 }

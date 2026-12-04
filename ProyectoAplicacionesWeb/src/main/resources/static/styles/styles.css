@@ -8,6 +8,8 @@ llamemos al styles*/
 @import "cliente/producto.css";
 @import "cliente/checkout.css";
 @import "cliente/carrito.css";
+@import "cliente/historialPedidos.css";
+@import "cliente/miCuenta.css";
 @import "admin/menu-desplegable.css";
 @import "admin/crear-producto.css";
 @import "admin/listado-ordenes.css";

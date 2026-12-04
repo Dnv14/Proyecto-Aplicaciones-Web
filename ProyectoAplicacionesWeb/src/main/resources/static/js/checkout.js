@@ -1,14 +1,16 @@
 const API_CARRITO = "/api/carrito";
 const API_ORDENES = "/api/ordenes";
+const API_PERFIL = document.body.dataset.urlPerfil || "/api/clientes/me";
 
 let carritoActual = null;
 let enviando = false;
+let perfilCargado = false;
 
 // Se ejecuta al cargar la página.
-document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("form-checkout")
-        .addEventListener("submit", enviarOrden);
-    cargarResumen();
+document.addEventListener("DOMContentLoaded", async function () {
+    document.getElementById("form-checkout").addEventListener("submit", enviarOrden);
+    await cargarPerfil();
+    await cargarResumen();
 });
 
 // Genera los encabezados que necesita la API protegida con JWT.
@@ -57,6 +59,30 @@ async function obtenerMensajeError(respuesta) {
     return "No se pudo completar la operación.";
 }
 
+// Consulta los datos personales del cliente autenticado.
+async function cargarPerfil() {
+    const mensajePerfil = document.getElementById("mensajePerfil");
+    try {
+        const cliente = await solicitarAPI(API_PERFIL, {
+            method: "GET",
+            headers: obtenerEncabezados(false)
+        });
+        document.getElementById("nombre").value = cliente.nombre || "";
+        document.getElementById("correo").value = cliente.correo || "";
+        document.getElementById("telefono").value = cliente.telefono || "";
+        perfilCargado = true;
+        if (!cliente.telefono) {
+            mensajePerfil.textContent = "No tienes un teléfono registrado. Puedes agregarlo desde Mi cuenta.";
+        } else {
+            mensajePerfil.textContent = "Tus datos personales se cargaron automáticamente.";
+        }
+    } catch (error) {
+        perfilCargado = false;
+        console.error("Error al cargar el perfil:", error);
+        mensajePerfil.textContent = "No se pudieron cargar tus datos personales. Recarga la página.";
+    }
+}
+
 // Consulta el carrito para mostrar el resumen del pedido.
 async function cargarResumen() {
     try {
@@ -79,7 +105,7 @@ function mostrarResumen(carrito) {
     contenedor.replaceChildren();
     document.getElementById("totalCheckout").textContent = formatearPrecio(carrito.total);
     document.getElementById("checkoutVacio").hidden = productos.length > 0;
-    document.getElementById("btnPagar").disabled = productos.length === 0;
+    document.getElementById("btnPagar").disabled = productos.length === 0 || !perfilCargado;
     productos.forEach(function (producto) {
         contenedor.appendChild(crearProductoResumen(producto));
     });
@@ -109,7 +135,7 @@ function obtenerValor(id) {
 // Envía los datos del formulario para generar la orden.
 async function enviarOrden(evento) {
     evento.preventDefault();
-    if (enviando || !carritoActual || carritoActual.productos.length === 0) {
+    if (enviando || !perfilCargado || !carritoActual || carritoActual.productos.length === 0) {
         return;
     }
     const datos = {

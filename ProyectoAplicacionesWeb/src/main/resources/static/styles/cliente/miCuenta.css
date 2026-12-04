@@ -1,0 +1,182 @@
+
+/* Contenedor principal */
+
+.cuenta-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cuenta-container h1 {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.cuenta-descripcion {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* Tarjeta de información personal */
+
+.cuenta-tarjeta {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cuenta-tarjeta h2 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Campos del formulario */
+
+.cuenta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.cuenta-campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.cuenta-campo input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    transition: border-color 0.2s;
+}
+
+.cuenta-campo input:focus {
+    outline: none;
+    border-color: var(--primaryColor);
+}
+
+.cuenta-campo input[readonly] {
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.cuenta-campo small {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Botones */
+
+.cuenta-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-cuenta-guardar,
+.btn-cuenta-cancelar {
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cuenta-guardar {
+    background-color: var(--primaryColor);
+    color: white;
+    border: 1px solid var(--primaryColor);
+}
+
+.btn-cuenta-guardar:hover {
+    background-color: var(--primaryColor-hover);
+}
+
+.btn-cuenta-cancelar {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid #d1d5db;
+}
+
+.btn-cuenta-cancelar:hover {
+    background-color: #f1f5f9;
+}
+
+.cuenta-botones button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mensajes */
+
+.cuenta-container #mensajeCarga {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+}
+
+.cuenta-container #mensajeError {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.cuenta-container #mensajeExito {
+    background-color: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.cuenta-container [hidden] {
+    display: none;
+}
+
+/* Diseño responsivo */
+
+@media (max-width: 600px) {
+
+    .cuenta-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .cuenta-tarjeta {
+        padding: 20px;
+    }
+
+    .cuenta-botones {
+        flex-direction: column;
+    }
+
+    .cuenta-botones button {
+        width: 100%;
+    }
+
+    .cuenta-container h1 {
+        font-size: 24px;
+    }
+}

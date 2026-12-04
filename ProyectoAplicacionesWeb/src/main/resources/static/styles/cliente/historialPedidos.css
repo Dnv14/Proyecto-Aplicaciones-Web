@@ -1,0 +1,224 @@
+
+/* Contenedor principal del historial */
+
+.historial-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.historial-container .section-title {
+    margin-bottom: 25px;
+}
+
+.historial-container .section-title h1 {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    font-size: 28px;
+}
+
+.historial-container .section-title p {
+    color: var(--text-muted);
+}
+
+/* Lista de pedidos */
+
+.lista-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Tarjeta de cada pedido */
+
+.tarjeta-pedido {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Encabezado del pedido */
+
+.pedido-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pedido-folio {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.pedido-fecha {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Estados de los pedidos */
+
+.pedido-estado {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.estado-pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.estado-procesando {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.estado-enviado {
+    background-color: #ede9fe;
+    color: #6d28d9;
+}
+
+.estado-entregado {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Tabla de productos */
+
+.pedido-tabla-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.pedido-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pedido-tabla th {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pedido-tabla td {
+    padding: 15px 10px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pedido-tabla th:last-child,
+.pedido-tabla td:last-child {
+    text-align: right;
+}
+
+/* Total del pedido */
+
+.pedido-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+}
+
+.pedido-total span {
+    font-weight: 500;
+}
+
+.pedido-total strong {
+    color: var(--primaryColor);
+    font-size: 22px;
+}
+
+/* Historial vacío */
+
+.historial-vacio {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.historial-vacio h2 {
+    margin-bottom: 10px;
+}
+
+.historial-vacio p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.historial-vacio .btn-seguir-comprando {
+    display: inline-block;
+    background-color: var(--primaryColor);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+}
+
+.historial-vacio .btn-seguir-comprando:hover {
+    background-color: var(--primaryColor-hover);
+}
+
+/* Mensajes de carga y error */
+
+.historial-container #mensajeCarga {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+}
+
+.historial-container #mensajeError {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.historial-container [hidden] {
+    display: none;
+}
+
+/* Diseño responsivo */
+
+@media (max-width: 600px) {
+
+    .historial-container {
+        padding: 0 12px;
+    }
+
+    .tarjeta-pedido {
+        padding: 15px;
+    }
+
+    .pedido-tabla {
+        min-width: 450px;
+    }
+
+    .pedido-total {
+        justify-content: space-between;
+    }
+
+    .pedido-total strong {
+        font-size: 18px;
+    }
+
+    .historial-container .section-title h1 {
+        font-size: 23px;
+    }
+}

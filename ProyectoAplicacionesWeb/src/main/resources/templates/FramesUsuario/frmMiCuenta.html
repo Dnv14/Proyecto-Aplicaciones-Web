@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sport Shop - Mi cuenta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/miCuenta.js}" defer></script>
+</head>
+
+<body th:attr="data-token=${token},
+               data-url-perfil=@{/api/clientes/me},
+               data-url-login=@{/login}">
+
+<header class="main-header">
+    <div class="header-top">
+
+        <a th:href="@{/cliente}" class="back-button">
+            <img th:src="@{/imgs/arrow_back_.png}" alt="Volver">
+        </a>
+
+        <a th:href="@{/cliente}" class="logo">
+            <img th:src="@{/imgs/logo.jpg}" alt="Logo Sport Shop">
+        </a>
+
+        <div class="links-usuario">
+
+            <a th:href="@{/cliente}">Inicio</a>
+
+            <a th:href="@{/cliente/historial}">
+                Historial de pedidos
+            </a>
+
+            <a th:href="@{/cliente/carrito}">Carrito</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="btn-logout-nav" type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+    </div>
+</header>
+
+<main class="cuenta-container">
+
+    <h1>Mi cuenta</h1>
+
+    <p class="cuenta-descripcion">
+        Consulta y administra tus datos personales.
+    </p>
+
+    <section class="cuenta-tarjeta">
+
+        <h2>Información personal</h2>
+
+        <p id="mensajeCarga" role="status">
+            Cargando información...
+        </p>
+
+        <p id="mensajeError" role="alert" hidden></p>
+
+        <p id="mensajeExito" role="status" hidden></p>
+
+        <form id="formCuenta" hidden>
+
+            <div class="cuenta-campo">
+
+                <label for="nombre">Nombre completo</label>
+
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       maxlength="100"
+                       required>
+
+            </div>
+
+            <div class="cuenta-campo">
+
+                <label for="correo">Correo electrónico</label>
+
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       readonly>
+
+                <small>
+                    El correo electrónico no se puede modificar.
+                </small>
+
+            </div>
+
+            <div class="cuenta-campo">
+
+                <label for="telefono">Teléfono</label>
+
+                <input type="tel"
+                       id="telefono"
+                       name="telefono"
+                       maxlength="12"
+                       pattern="[0-9]{10,12}"
+                       placeholder="Ingresa tu teléfono">
+
+                <small>
+                    Deja este campo vacío si deseas eliminar tu teléfono.
+                </small>
+
+            </div>
+
+            <div class="cuenta-botones">
+
+                <button type="button"
+                        id="btnCancelar"
+                        class="btn-cuenta-cancelar">
+                    Cancelar cambios
+                </button>
+
+                <button type="submit"
+                        id="btnGuardar"
+                        class="btn-cuenta-guardar">
+                    Guardar cambios
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="main-footer">
+
+    <div class="footer-benefit">
+        <span>Envíos gratis</span>
+        <small>En compras mayores $500</small>
+    </div>
+
+    <div class="footer-benefit">
+        <span>Compras seguras</span>
+        <small>Compra con confianza</small>
+    </div>
+
+    <div class="footer-benefit">
+        <span>Sport Shop</span>
+        <small>Lo mejor en precios y calidad</small>
+    </div>
+
+</footer>
+
+</body>
+
+</html>

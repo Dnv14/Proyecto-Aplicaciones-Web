@@ -91,6 +91,13 @@ public class OrdenService {
     @Transactional(readOnly = true)
     public Optional<Orden> buscarOrdenPorId(Long id) { return ordenRepository.findById(id); }
 
+    @Transactional(readOnly = true)
+    public List<OrdenDTO> obtenerHistorialPedidos(String correo) {
+        Cliente cliente = carritoService.clienteAutenticado(correo);
+        List<Orden> ordenes = ordenRepository.findByCliente_IdUsuarioOrderByFechaDescIdOrdenDesc(cliente.getIdUsuario());
+        return ordenes.stream().map(orden -> convertirOrdenDTO(orden)).toList();
+    }
+
     @Transactional
     public OrdenDTO confirmarCompra(String correo, CrearOrdenDTO dto) {
 
@@ -214,6 +221,30 @@ public class OrdenService {
                 ordenGuardada.getEstado(),
                 ordenGuardada.getFecha(),
                 ordenGuardada.getTotal(),
+                productos
+        );
+    }
+
+    // Convertimos una orden y sus productos en un DTO.
+    private OrdenDTO convertirOrdenDTO(Orden orden) {
+
+        List<DetalleOrdenDTO> productos = orden.getDetalles()
+                .stream()
+                .map(detalle -> new DetalleOrdenDTO(
+                        detalle.getProducto().getIdProducto(),
+                        detalle.getProducto().getNombre(),
+                        detalle.getCantidad(),
+                        detalle.getPrecioUnitario(),
+                        detalle.getSubtotal()
+                ))
+                .toList();
+
+        return new OrdenDTO(
+                orden.getIdOrden(),
+                orden.getFolioOrden(),
+                orden.getEstado(),
+                orden.getFecha(),
+                orden.getTotal(),
                 productos
         );
     }

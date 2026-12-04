@@ -31,4 +31,7 @@ public interface OrdenRepository extends JpaRepository<Orden, Long> {
 
     //obtenemos las cinco órdenes más recientes, si coinciden en fecha ordenamos por ID
     List<Orden> findTop5ByOrderByFechaDescIdOrdenDesc();
+
+    // Obtenemos las órdenes del cliente desde la más reciente.
+    List<Orden> findByCliente_IdUsuarioOrderByFechaDescIdOrdenDesc(Long idUsuario);
 }

@@ -29,6 +29,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/clientes", "/api/auth/login").permitAll()
                         .requestMatchers("/api/carrito/**", "/api/ordenes/**").hasRole("CLIENTE")
+                        .requestMatchers("/api/clientes/me").hasRole("CLIENTE")
                         .anyRequest().denyAll()
                 ).addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(ex -> ex

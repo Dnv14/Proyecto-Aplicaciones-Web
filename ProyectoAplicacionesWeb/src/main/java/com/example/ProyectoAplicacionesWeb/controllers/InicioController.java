@@ -28,4 +28,10 @@ public class InicioController {
     public String checkoutCliente() {
         return "FramesUsuario/frmCheckout";
     }
+
+    @GetMapping("/cliente/historial")
+    public String historialCliente() {return "FramesUsuario/frmHistorialPedidos";}
+
+    @GetMapping("/cliente/cuenta")
+    public String cuentaCliente() {return "FramesUsuario/frmMiCuenta";}
 }
