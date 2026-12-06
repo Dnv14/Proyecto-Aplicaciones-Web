@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sport Shop - Registro</title>
     <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/auth.js}" defer></script>
 </head>
 
 <body>
@@ -20,7 +21,8 @@
             <p th:if="${param.errorContrasenia}">Las contraseñas no coinciden</p>
             <p th:if="${param.errorCorreoExistente}">El correo ya fue registrado</p>
 
-            <form class="auth-form" th:action="@{/registro}" method="post">
+            <form id="registro" class="auth-form" th:action="@{/registro}" method="post">
+                <p id="mensajeApi" role="status" hidden></p>
 
                 <div class="form-group">
                     <label for="nombre">Nombre Completo:</label>
@@ -52,6 +54,9 @@
                 <button type="submit" class="btn-primary">Registrarse</button>
 
             </form>
+            <div class="auth-links">
+                <a th:href="@{/login}" data-auth-link>Volver al inicio de sesión</a>
+            </div>
         </section>
     </main>
 </body>

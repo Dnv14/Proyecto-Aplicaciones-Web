@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sport Shop - Iniciar Sesión</title>
     <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <script th:src="@{/js/auth.js}" defer></script>
 </head>
 <body>
 
@@ -18,7 +19,8 @@
 
             <h2 class="auth-title">Iniciar Sesión o Registrate</h2>
 
-            <form class="auth-form" th:action="@{/login}" method="post">
+            <form id="login" class="auth-form" th:action="@{/login}" method="post">
+                <p id="mensajeApi" role="status" hidden></p>
                 <p th:if="${param.error}">Correo o contraseña incorrectos</p>
                 <p th:if="${param.registrado}">Cuenta registrada exitosamente</p>
                 <div class="form-group">
@@ -34,7 +36,7 @@
                 <button type="submit" class="btn-primary">Iniciar sesión</button>
 
                 <div class="auth-links">
-                    <a th:href="@{/registro}" class="link-register">¿No tienes cuenta? Da click aquí!</a>
+                    <a th:href="@{/registro}" class="link-register" data-auth-link>¿No tienes cuenta? Da click aquí!</a>
                 </div>
             </form>
 
