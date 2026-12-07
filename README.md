@@ -272,4 +272,4 @@ También se puede probar el modo REST de autenticación desde `/login?api=1` y `
 
 ## Contexto académico
 
-Proyecto de la materia Aplicaciones Web, Unidad IV — Desarrollo de Módulos de Clientes, Ingeniería en Software, Instituto Tecnológico de Sonora.
+Proyecto de la materia Aplicaciones Web — Desarrollo de E-Commerce, Ingeniería en Software, Instituto Tecnológico de Sonora.
