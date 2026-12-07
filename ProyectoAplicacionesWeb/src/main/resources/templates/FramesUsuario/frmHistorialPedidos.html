@@ -15,10 +15,7 @@
     <script th:src="@{/js/historialPedidos.js}" defer></script>
 </head>
 
-<body th:attr="data-token=${token},
-               data-url-ordenes=@{/api/ordenes},
-               data-url-login=@{/login}">
-
+<body th:attr="data-url-ordenes=@{/api/ordenes},data-url-login=@{/login}">
 <header class="main-header">
     <div class="header-top">
 
@@ -44,12 +41,9 @@
                 Carrito
             </a>
 
-            <form th:action="@{/logout}" method="post">
-                <button class="btn-logout-nav" type="submit">
-                    Cerrar sesión
-                </button>
+            <form th:action="@{/logout}" method="post" onsubmit="sessionStorage.removeItem('jwtToken')">
+                <button class="btn-logout-nav" type="submit">Cerrar sesión</button>
             </form>
-
         </div>
     </div>
 </header>

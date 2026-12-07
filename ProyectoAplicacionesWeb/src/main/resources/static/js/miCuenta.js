@@ -13,7 +13,7 @@
 
     // Obtenemos el token JWT.
     function obtenerToken() {
-        return document.body.dataset.token || "";
+        return sessionStorage.getItem("jwtToken") || "";
     }
 
     // Realizamos las peticiones a la API REST.

@@ -21,7 +21,7 @@
 
 // Obtiene el token JWT desde el body (Thymeleaf) o localStorage.
     function obtenerToken() {
-        return document.body.dataset.token || localStorage.getItem("token") || "";
+        return sessionStorage.getItem("jwtToken") || "";
     }
 
 // Genera los encabezados que necesita la API protegida con JWT.

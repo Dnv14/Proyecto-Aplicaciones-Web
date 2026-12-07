@@ -11,9 +11,7 @@
     <script th:src="@{/js/miCuenta.js}" defer></script>
 </head>
 
-<body th:attr="data-token=${token},
-               data-url-perfil=@{/api/clientes/me},
-               data-url-login=@{/login}">
+<body th:attr="data-url-perfil=@{/api/clientes/me},data-url-login=@{/login}">
 
 <header class="main-header">
     <div class="header-top">
@@ -36,10 +34,8 @@
 
             <a th:href="@{/cliente/carrito}">Carrito</a>
 
-            <form th:action="@{/logout}" method="post">
-                <button class="btn-logout-nav" type="submit">
-                    Cerrar sesión
-                </button>
+            <form th:action="@{/logout}" method="post" onsubmit="sessionStorage.removeItem('jwtToken')">
+                <button class="btn-logout-nav" type="submit">Cerrar sesión</button>
             </form>
 
         </div>

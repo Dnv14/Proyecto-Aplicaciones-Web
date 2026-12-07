@@ -9,7 +9,7 @@
     <script th:src="@{/js/checkout.js}" defer></script>
 </head>
 
-<body th:attr="data-token=${token}, data-url-perfil=@{/api/clientes/me}">
+<body th:attr="data-url-perfil=@{/api/clientes/me}">
 
     <header class="main-header">
         <div class="header-top">
@@ -28,12 +28,9 @@
                 <a th:href="@{/cliente/cuenta}">Mi cuenta</a>
                 <a th:href="@{/cliente/historial}">Historial de pedidos</a>
                 <a th:href="@{/cliente/carrito}">Carrito</a>
-                <form th:action="@{/logout}" method="post">
-                    <button class="btn-logout-nav" type="submit">
-                        Cerrar sesión
-                    </button>
+                <form th:action="@{/logout}" method="post" onsubmit="sessionStorage.removeItem('jwtToken')">
+                    <button class="btn-logout-nav" type="submit">Cerrar sesión</button>
                 </form>
-
             </div>
         </div>
 

@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 function obtenerEncabezados(conCuerpo) {
     const encabezados = {
         "Accept": "application/json",
-        "Authorization": "Bearer " + document.body.dataset.token
+        "Authorization": "Bearer " + (sessionStorage.getItem("jwtToken") || ""),
     };
     if (conCuerpo) {
         encabezados["Content-Type"] = "application/json";

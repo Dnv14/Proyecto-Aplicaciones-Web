@@ -1,6 +1,7 @@
 package com.example.ProyectoAplicacionesWeb.config;
 
 import com.example.ProyectoAplicacionesWeb.security.JwtFilter;
+import com.example.ProyectoAplicacionesWeb.services.JwtService;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,6 +14,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import tools.jackson.databind.ObjectMapper;
+
+import java.util.Map;
 
 @Configuration
 @EnableWebSecurity
@@ -57,7 +61,10 @@ public class SecurityConfig {
     //registramos la configuración de seguridad para que Spring la utilice
     @Bean
     @Order(2)
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(
+            HttpSecurity http,
+            JwtService jwtService,
+            ObjectMapper objectMapper) throws Exception{
         http
                 //definimos quién puede acceder a cada ruta
                 .authorizeHttpRequests(auth -> auth
@@ -82,12 +89,30 @@ public class SecurityConfig {
                         .passwordParameter("contrasenia")
                         //ejecutamos esta parte cuando las credenciales son correctas
                         .successHandler((request, response,authentication) ->{
-                            //comprobamos si el usuario tiene el permiso ROLE_ADMIN
-                            boolean esAdmin=authentication.getAuthorities().stream().anyMatch(p -> p.getAuthority().equals("ROLE_ADMIN"));
-                            //elegimos la página de destino según el rol del usuario
-                            String destino=esAdmin?"/admin":"/cliente";
-                            //enviamos al navegador a la página elegida
-                            response.sendRedirect(request.getContextPath()+destino);
+                           boolean esAdmin=authentication.getAuthorities().stream().anyMatch(p->p.getAuthority().equals("ROLE_ADMIN"));
+                           boolean esCliente=authentication.getAuthorities().stream().anyMatch(p->p.getAuthority().equals("ROLE_CLIENTE"));
+                           String destino=esAdmin?"/admin":"/cliente";
+                           if("application/json".equals(request.getHeader("Accept"))){
+                               response.setContentType("application/json");
+                               response.setCharacterEncoding("UTF-8");
+                               response.setHeader("Cache-Control", "no-store");
+
+                               if(esAdmin){
+                                   objectMapper.writeValue(response.getWriter(), Map.of("rol","ADMIN","destino",request.getContextPath()+destino));
+                               } else if (esCliente) {
+                                   String token = jwtService.generateToken(authentication.getName());
+                                   objectMapper.writeValue(response.getWriter(), Map.of(
+                                           "rol", "CLIENTE",
+                                           "token", token,
+                                           "destino", request.getContextPath() + destino
+                                   ));
+                               }else{
+                                   response.setStatus(403);
+                               }
+
+                           }else{
+                               response.sendRedirect(request.getContextPath()+destino);
+                           }
                         })
                         //si las credenciales fallan volvemos al login con el parámetro de error
                         .failureUrl("/login?error")
